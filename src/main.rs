@@ -3,6 +3,7 @@ mod builder;
 mod launcher;
 mod builder3;
 mod builder_appimage;
+mod ricer;
 
 use crossterm::{
     event::{self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode},
@@ -146,6 +147,9 @@ fn run_app<B: Backend>(terminal: &mut Terminal<B>, mut app: App) -> io::Result<(
                 KeyCode::Char('o') => app.move_down(),
                 KeyCode::Char('a') => app.move_left(),
                 KeyCode::Char('e') => app.move_right(),
+                KeyCode::Char('r') => {
+                    ricer::run_rice(&app.games);
+                }
                 KeyCode::Enter => {
                     let current = app.current_games();
                     if let Some(game) = current.get(app.game_index) {
@@ -262,8 +266,5 @@ fn ui(f: &mut ratatui::Frame, app: &App) {
     let footer_text = " [h/l] Plataforma  |  [,aoe] Navegar  |  [r] Rice  |  [Enter] Jugar  |  [q] Salir";
     let footer = Paragraph::new(footer_text)
         .block(Block::default().borders(Borders::TOP));
-    f.render_widget(footer, main_chunks[2]);
-}
-block(Block::default().borders(Borders::TOP));
     f.render_widget(footer, main_chunks[2]);
 }
