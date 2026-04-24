@@ -1,0 +1,6 @@
+    // FOOTER: Shortcuts
+    let footer_text = " [h/l] Plataforma  |  [,aoe] Navegar  |  [Enter] Jugar  |  [q] Salir";
+    let footer = Paragraph::new(footer_text)
+        .block(Block::default().borders(Borders::TOP));
+    f.render_widget(footer, main_chunks[2]);
+}

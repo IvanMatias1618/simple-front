@@ -1,0 +1,35 @@
+# Configuración del Launcher TUI
+# Modularidad: Cada [[platforms]] define una sección en el menú superior (Navegar con h/l)
+
+[[platforms]]
+name = "NES"
+folder = "/archis/ivan/juegos/nes/juegos/"
+emulator = "/usr/bin/fceux"
+extensions = [".nes"]
+params = ["--fullscreen"]
+# Atajos opcionales para mostrar en la barra inferior (Shortcut bar)
+shortcuts = [
+    { key = "F1", label = "Ayuda" },
+    { key = "ESC", label = "Salir" }
+]
+
+[[platforms]]
+name = "SNES"
+folder = "/archis/ivan/juegos/snes/juego/"
+emulator = "/usr/bin/mesen"
+extensions = [".sfc"]
+params = []
+
+[[platforms]]
+name = "my-appimage"
+folder = "Ocarina Of Time"
+emulator = "/archis/ivan/juegos/ocarina/soh.appimage"
+extensions = []
+params = []
+
+[[platforms]]
+name = "rpcs3"
+folder = "/archis/ivan/juegos/ps3/juegos"
+emulator = "/usr/bin/rpcs3"
+extensions = []
+params = []
